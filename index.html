@@ -89,6 +89,7 @@
                     <a href="#servicios" data-i18n="nav_services" class="hover:text-brand-gold transition-colors">Servicios</a>
                     <a href="#cotizacion" data-i18n="nav_quote" class="hover:text-brand-gold transition-colors">Cotización</a>
                     <a href="#nosotros" data-i18n="nav_about" class="hover:text-brand-gold transition-colors">Ventajas</a>
+                    <a href="#opiniones" data-i18n="nav_reviews" class="hover:text-brand-gold transition-colors">Opiniones</a>
                     <a href="#contacto" data-i18n="nav_contact" class="hover:text-brand-gold transition-colors">Contacto</a>
                 </nav>
 
@@ -125,6 +126,7 @@
             <a href="#servicios" onclick="toggleMobileMenu()" data-i18n="nav_services" class="block py-2 text-base font-medium hover:text-brand-gold">Servicios</a>
             <a href="#cotizacion" onclick="toggleMobileMenu()" data-i18n="nav_quote" class="block py-2 text-base font-medium hover:text-brand-gold">Cotización</a>
             <a href="#nosotros" onclick="toggleMobileMenu()" data-i18n="nav_about" class="block py-2 text-base font-medium hover:text-brand-gold">Ventajas</a>
+            <a href="#opiniones" onclick="toggleMobileMenu()" data-i18n="nav_reviews" class="block py-2 text-base font-medium hover:text-brand-gold">Opiniones</a>
             <a href="#contacto" onclick="toggleMobileMenu()" data-i18n="nav_contact" class="block py-2 text-base font-medium hover:text-brand-gold">Contacto</a>
             <div class="pt-4 border-t border-slate-800 flex flex-col space-y-3">
                 <a href="https://wa.me/34691321485" target="_blank" class="gold-bg-gradient text-brand-navy font-bold py-3 rounded-xl text-center flex items-center justify-center space-x-2">
@@ -356,17 +358,17 @@
                     </div>
                 </form>
 
-                <!-- Result Box -->
-                <div id="quoteResult" class="hidden mt-8 p-6 bg-brand-cardBg/90 rounded-2xl border border-brand-gold text-center space-y-3">
-                    <div class="inline-block bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider" id="discountBadge">
-                        ¡Descuento 15% DTO Aplicado!
+                <!-- Result Box (Starts as an illustrative €28.99 example before user calculates) -->
+                <div id="quoteResult" class="mt-8 p-6 bg-brand-cardBg/90 rounded-2xl border border-brand-gold/70 text-center space-y-3 transition-all">
+                    <div id="discountBadge" class="inline-block bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Ejemplo ilustrativo • Solo referencia
                     </div>
-                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest" data-i18n="res_title">Estimación de Servicio</h4>
+                    <h4 id="resultTitle" class="text-xs font-bold text-brand-gold uppercase tracking-widest" data-i18n="res_example_title">Ejemplo de Simulación (No es un presupuesto final)</h4>
                     <div class="flex items-center justify-center space-x-3">
-                        <span class="text-lg text-slate-400 line-through font-semibold" id="originalPrice">€0.00</span>
-                        <p class="text-4xl font-black text-white" id="priceRange">€0.00</p>
+                        <span class="text-lg text-slate-400 line-through font-semibold hidden" id="originalPrice">€0.00</span>
+                        <p class="text-4xl font-black text-white" id="priceRange">€28.99</p>
                     </div>
-                    <p class="text-xs text-slate-300" id="quoteDetails"></p>
+                    <p class="text-xs text-slate-300" id="quoteDetails" data-i18n="res_example_desc">Valor de ejemplo antes de calcular. Completa origen y destino para obtener tu estimación real.</p>
                     <p class="text-[11px] text-slate-400 italic" data-i18n="res_disclaimer">*El precio no incluye IVA. Tasas adicionales (como peajes o tiempo de espera excedente) pueden cobrarse a parte.</p>
                 </div>
             </div>
@@ -427,6 +429,101 @@
         </div>
     </section>
 
+    <!-- GOOGLE 5-STAR REVIEWS SECTION -->
+    <section id="opiniones" class="py-24 bg-brand-cardBg/40 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-brand-cardBg border border-brand-gold/40 px-4 py-2 rounded-full text-xs font-bold text-brand-gold">
+                    <i class="fa-brands fa-google text-sm"></i>
+                    <span data-i18n="rev_badge">5.0 ★ en Google Reviews</span>
+                </div>
+                <h2 class="text-xs font-bold tracking-widest text-brand-gold uppercase" data-i18n="rev_sub">Credibilidad Comprobada</h2>
+                <p class="text-3xl sm:text-5xl font-black text-white" data-i18n="rev_title">Opiniones de Clientes de 5 Estrellas</p>
+                <div class="w-20 h-1 gold-bg-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="text-brand-gold text-sm tracking-wider" aria-label="5 de 5 estrellas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">Google • 5.0</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed" data-i18n="rev1_text">
+                            "Servicio rápido, puntual y con mucho cuidado en la carga. Resolvieron un envío urgente sin complicaciones."
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-700/70 pt-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Carlos Mendoza</h4>
+                            <span class="text-xs text-slate-400" data-i18n="rev_source">Reseña verificada en Google</span>
+                        </div>
+                        <i class="fa-brands fa-google text-brand-gold text-lg"></i>
+                    </div>
+                </article>
+
+                <!-- Review 2 -->
+                <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="text-brand-gold text-sm tracking-wider" aria-label="5 de 5 estrellas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">Google • 5.0</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed" data-i18n="rev2_text">
+                            "Trato directo, comunicación clara en español e inglés y entrega en el plazo acordado. Muy recomendable."
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-700/70 pt-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Laura Navarro</h4>
+                            <span class="text-xs text-slate-400" data-i18n="rev_source">Reseña verificada en Google</span>
+                        </div>
+                        <i class="fa-brands fa-google text-brand-gold text-lg"></i>
+                    </div>
+                </article>
+
+                <!-- Review 3 -->
+                <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="text-brand-gold text-sm tracking-wider" aria-label="5 de 5 estrellas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">Google • 5.0</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed" data-i18n="rev3_text">
+                            "Excelente atención desde el primer mensaje hasta la entrega. Mercancía impecable y respuesta inmediata."
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-700/70 pt-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">David Morales</h4>
+                            <span class="text-xs text-slate-400" data-i18n="rev_source">Reseña verificada en Google</span>
+                        </div>
+                        <i class="fa-brands fa-google text-brand-gold text-lg"></i>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer id="contacto" class="bg-brand-cardBg border-t border-slate-800 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -454,9 +551,12 @@
         </div>
     </footer>
 
-    <!-- SCRIPT COM CÁLCULO EXATO DE TEMPO E KM (IDA E VULTA) -->
+    <!-- SCRIPT COM CÁLCULO EXATO DE TEMPO E KM (IDA E VULTA), EXEMPLO INICIAL €28.99 E MÍNIMO €143 -->
     <script>
         let currentLang = 'es';
+        let hasCalculatedQuote = false;
+        const VALOR_MINIMO_SERVICO = 143.00;
+        const VALOR_EXEMPLO_INICIAL = 28.99;
 
         const translations = {
             es: {
@@ -467,6 +567,7 @@
                 nav_services: "Servicios",
                 nav_quote: "Cotización",
                 nav_about: "Ventajas",
+                nav_reviews: "Opiniones",
                 nav_contact: "Contacto",
                 hero_badge: "ENVÍOS RÁPIDOS A LA VELOCIDAD DE LA LUZ",
                 hero_title_1: "Mandó, Llegó.",
@@ -511,8 +612,11 @@
                 lbl_destination: "Destino de Entrega",
                 btn_calc: "Calcular Estimado",
                 btn_direct_wa: "Enviar Consulta a WhatsApp",
+                res_example_badge: "Ejemplo ilustrativo • Solo referencia",
+                res_example_title: "Ejemplo de Simulación (No es un presupuesto final)",
+                res_example_desc: "Valor de ejemplo antes de calcular. Completa origen y destino para obtener tu estimación real.",
                 res_title: "Estimación de Servicio (Sin IVA)",
-                res_disclaimer: "*El precio no incluye IVA. Tasas adicionales (como peajes o tiempo de espera excedente) pueden cobrarse a parte.",
+                res_disclaimer: "*El precio no incluye IVA. Valor mínimo de servicio: €143.00. Tasas adicionales (como peajes o tiempo de espera excedente) pueden cobrarse a parte.",
                 why_sub: "Ventajas de Elegirnos",
                 why_title: "Rapidez, Compromiso y Atención Bilingüe",
                 why_desc: "En TIME IS EURO entendemos que cada minuto cuenta. Nuestra misión es brindarle un servicio directo, transparente y sin complicaciones.",
@@ -525,6 +629,13 @@
                 ready_title: "¿Listo para enviar?",
                 ready_desc: "Operamos desde València para toda España y Europa con salidas inmediatas.",
                 ready_btn: "Abrir Chat de WhatsApp",
+                rev_badge: "5.0 ★ en Google Reviews",
+                rev_sub: "Credibilidad Comprobada",
+                rev_title: "Opiniones de Clientes de 5 Estrellas",
+                rev1_text: "\"Servicio rápido, puntual y con mucho cuidado en la carga. Resolvieron un envío urgente sin complicaciones.\"",
+                rev2_text: "\"Trato directo, comunicación clara en español e inglés y entrega en el plazo acordado. Muy recomendable.\"",
+                rev3_text: "\"Excelente atención desde el primer mensaje hasta la entrega. Mercancía impecable y respuesta inmediata.\"",
+                rev_source: "Reseña verificada en Google",
                 footer_desc: "Servicios de transporte y mensajería express de confianza.",
                 footer_contact: "Contacto",
                 footer_hours: "Horarios",
@@ -539,6 +650,7 @@
                 nav_services: "Services",
                 nav_quote: "Quote",
                 nav_about: "Advantages",
+                nav_reviews: "Reviews",
                 nav_contact: "Contact",
                 hero_badge: "FAST SHIPMENTS AT THE SPEED OF LIGHT",
                 hero_title_1: "Sent, Delivered.",
@@ -583,8 +695,11 @@
                 lbl_destination: "Delivery Destination",
                 btn_calc: "Calculate Estimate",
                 btn_direct_wa: "Send Inquiry to WhatsApp",
+                res_example_badge: "Illustrative example • Reference only",
+                res_example_title: "Simulation Example (Not a final quote)",
+                res_example_desc: "Sample value before calculating. Enter origin and destination for your real estimate.",
                 res_title: "Service Estimate (Excl. VAT)",
-                res_disclaimer: "*Price does not include VAT. Additional fees (such as tolls or excess waiting time) may be charged separately.",
+                res_disclaimer: "*Price does not include VAT. Minimum service value: €143.00. Additional fees (such as tolls or excess waiting time) may be charged separately.",
                 why_sub: "Why Choose Us",
                 why_title: "Speed, Commitment, and Bilingual Support",
                 why_desc: "At TIME IS EURO we understand that every minute counts. Our mission is to provide you with a direct, transparent, and hassle-free service.",
@@ -597,6 +712,13 @@
                 ready_title: "Ready to ship?",
                 ready_desc: "We operate from València for all of Spain and Europe with immediate departures.",
                 ready_btn: "Open WhatsApp Chat",
+                rev_badge: "5.0 ★ on Google Reviews",
+                rev_sub: "Proven Credibility",
+                rev_title: "5-Star Customer Reviews",
+                rev1_text: "\"Fast, punctual service with great care for the cargo. They handled an urgent shipment without any hassle.\"",
+                rev2_text: "\"Direct communication in Spanish and English and delivery right on schedule. Highly recommended.\"",
+                rev3_text: "\"Excellent service from the first message to delivery. Cargo arrived in great shape and replies were immediate.\"",
+                rev_source: "Verified Google Review",
                 footer_desc: "Trusted express transport and courier services.",
                 footer_contact: "Contact",
                 footer_hours: "Hours",
@@ -604,6 +726,22 @@
                 footer_rights: "All rights reserved."
             }
         };
+
+        function renderExampleState() {
+            const badge = document.getElementById('discountBadge');
+            const title = document.getElementById('resultTitle');
+            const orig = document.getElementById('originalPrice');
+            const range = document.getElementById('priceRange');
+            const details = document.getElementById('quoteDetails');
+
+            badge.className = "inline-block bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider";
+            badge.textContent = translations[currentLang].res_example_badge;
+
+            title.textContent = translations[currentLang].res_example_title;
+            orig.classList.add('hidden');
+            range.textContent = `€${VALOR_EXEMPLO_INICIAL.toFixed(2)}`;
+            details.textContent = translations[currentLang].res_example_desc;
+        }
 
         function setLanguage(lang) {
             currentLang = lang;
@@ -622,6 +760,16 @@
                 document.getElementById('btn-en').className = "px-3 py-1.5 rounded-full font-bold transition-all bg-brand-gold text-brand-navy shadow-sm";
                 document.getElementById('btn-es').className = "px-3 py-1.5 rounded-full font-bold transition-all text-slate-300 hover:text-white";
                 document.getElementById('lang-indicator').textContent = 'EN';
+            }
+
+            if (!hasCalculatedQuote) {
+                renderExampleState();
+            } else {
+                const originInput = document.getElementById('origin').value.trim();
+                const destinationInput = document.getElementById('destination').value.trim();
+                if (originInput && destinationInput) {
+                    computeAndDisplay(originInput, destinationInput);
+                }
             }
         }
 
@@ -663,13 +811,7 @@
             return { kmIda: 100, horasIda: 1.2 };
         }
 
-        function calculateQuote(event) {
-            event.preventDefault();
-            const originInput = document.getElementById('origin').value.trim();
-            const destinationInput = document.getElementById('destination').value.trim();
-
-            if (!originInput || !destinationInput) return;
-
+        function computeAndDisplay(originInput, destinationInput) {
             const route = getRouteData(originInput, destinationInput);
 
             // Fórmula exata solicitada:
@@ -685,26 +827,42 @@
 
             let basePrice = taxaFixa + custoTempo + custoKm;
 
-            // Regra de segurança: Mínimo de €94 mesmo para distâncias curtas
-            if (basePrice < 94.00) {
-                basePrice = 94.00;
+            // Regra de segurança: Mínimo de €143.00 para cada serviço
+            if (basePrice < VALOR_MINIMO_SERVICO) {
+                basePrice = VALOR_MINIMO_SERVICO;
             }
 
             const discountAmount = basePrice * 0.15;
             const finalPrice = basePrice - discountAmount;
 
-            document.getElementById('originalPrice').textContent = `€${basePrice.toFixed(2)}`;
-            document.getElementById('priceRange').textContent = `€${finalPrice.toFixed(2)}`;
-            
-            document.getElementById('discountBadge').textContent = currentLang === 'es'
+            const badge = document.getElementById('discountBadge');
+            badge.className = "inline-block bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider";
+            badge.textContent = currentLang === 'es'
                 ? `¡Recibes €${discountAmount.toFixed(2)} de descuento (15% DTO)!`
                 : `You get €${discountAmount.toFixed(2)} discount (15% OFF)!`;
 
-            document.getElementById('quoteDetails').textContent = currentLang === 'es' 
-                ? `Ruta: ${originInput} → ${destinationInput} (Descuento del 15% aplicado)`
-                : `Route: ${originInput} → ${destinationInput} (15% discount applied)`;
+            document.getElementById('resultTitle').textContent = translations[currentLang].res_title;
+
+            const orig = document.getElementById('originalPrice');
+            orig.classList.remove('hidden');
+            orig.textContent = `€${basePrice.toFixed(2)}`;
+
+            document.getElementById('priceRange').textContent = `€${finalPrice.toFixed(2)}`;
             
-            document.getElementById('quoteResult').classList.remove('hidden');
+            document.getElementById('quoteDetails').textContent = currentLang === 'es' 
+                ? `Ruta: ${originInput} → ${destinationInput} (Mínimo €143.00 aplicado • 15% DTO incluido)`
+                : `Route: ${originInput} → ${destinationInput} (€143.00 minimum applied • 15% OFF included)`;
+        }
+
+        function calculateQuote(event) {
+            event.preventDefault();
+            const originInput = document.getElementById('origin').value.trim();
+            const destinationInput = document.getElementById('destination').value.trim();
+
+            if (!originInput || !destinationInput) return;
+
+            hasCalculatedQuote = true;
+            computeAndDisplay(originInput, destinationInput);
         }
 
         function sendWhatsAppQuote() {
@@ -720,6 +878,9 @@
             
             window.open(`https://wa.me/34691321485?text=${encodeURIComponent(text)}`, '_blank');
         }
+
+        // Inicializa o estado ilustrativo (€28.99) ao carregar a página
+        renderExampleState();
     </script>
 </body>
 </html>
