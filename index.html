@@ -62,6 +62,13 @@
             background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
             box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.5);
         }
+        @keyframes toastPopIn {
+            0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .review-toast-enter {
+            animation: toastPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="bg-brand-navy text-slate-100 font-body selection:bg-brand-gold selection:text-brand-navy overflow-x-hidden">
@@ -443,7 +450,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Review 1 -->
                 <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
@@ -469,7 +475,6 @@
                     </div>
                 </article>
 
-                <!-- Review 2 -->
                 <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
@@ -495,7 +500,6 @@
                     </div>
                 </article>
 
-                <!-- Review 3 -->
                 <article class="bg-brand-cardBg p-8 rounded-3xl border border-slate-700/80 hover:border-brand-gold transition-all duration-300 shadow-lg flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
@@ -551,12 +555,115 @@
         </div>
     </footer>
 
-    <!-- SCRIPT COM CÁLCULO EXATO DE TEMPO E KM (IDA E VULTA), EXEMPLO INICIAL €28.99 E MÍNIMO €143 -->
+    <!-- BALÃO FLUTUANTE DE AVALIAÇÕES 5 ESTRELAS DO GOOGLE (10 AVALIAÇÕES UMA POR VEZ) -->
+    <div id="googleReviewToast"
+         onmouseenter="pauseReviewRotation()"
+         onmouseleave="resumeReviewRotation()"
+         class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-40 bg-brand-cardBg/95 backdrop-blur-md border border-brand-gold/70 rounded-2xl p-4 shadow-2xl glow-gold review-toast-enter">
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-lg gold-bg-gradient flex items-center justify-center text-brand-navy font-black text-sm shrink-0">
+                    <i class="fa-brands fa-google"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-1 text-brand-gold text-xs" aria-label="5 de 5 estrellas">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-white font-bold ml-1">5.0</span>
+                    </div>
+                    <span id="toastCounter" class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Google Review • 1/10</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-1">
+                <button type="button" onclick="prevReview()" aria-label="Anterior" class="w-6 h-6 rounded-full text-slate-400 hover:text-brand-gold hover:bg-brand-navy/60 flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="nextReview()" aria-label="Siguiente" class="w-6 h-6 rounded-full text-slate-400 hover:text-brand-gold hover:bg-brand-navy/60 flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button type="button" onclick="dismissReviewToast()" aria-label="Cerrar" class="w-6 h-6 rounded-full text-slate-400 hover:text-white hover:bg-brand-navy/60 flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <p id="toastQuote" class="text-xs sm:text-sm text-slate-100 leading-relaxed mt-3">
+            "Servicio rápido, puntual y con mucho cuidado en la carga."
+        </p>
+
+        <div class="mt-2.5 pt-2 border-t border-slate-700/70 flex items-center justify-between text-[11px] text-slate-400">
+            <strong id="toastAuthor" class="text-brand-gold font-bold">Carlos Mendoza</strong>
+            <span id="toastBadge" data-i18n="toast_verified">Google 5 ★</span>
+        </div>
+    </div>
+
+    <!-- SCRIPT COM CÁLCULO EXATO DE TEMPO E KM (IDA E VULTA), EXEMPLO INICIAL €28.99, MÍNIMO €143 E BALÃO DE 10 AVALIAÇÕES -->
     <script>
         let currentLang = 'es';
         let hasCalculatedQuote = false;
         const VALOR_MINIMO_SERVICO = 143.00;
         const VALOR_EXEMPLO_INICIAL = 28.99;
+
+        const googleFiveStarReviews = [
+            {
+                author: "Carlos Mendoza",
+                es: "\"Servicio rápido, puntual y con mucho cuidado en la carga. Resolvieron un envío urgente sin complicaciones.\"",
+                en: "\"Fast, punctual service with great care for the cargo. They handled an urgent shipment without hassle.\""
+            },
+            {
+                author: "Laura Navarro",
+                es: "\"Trato directo, comunicación clara en español e inglés y entrega en el plazo acordado. Muy recomendable.\"",
+                en: "\"Direct service, clear communication in Spanish and English, and on-time delivery. Highly recommended.\""
+            },
+            {
+                author: "David Morales",
+                es: "\"Excelente atención desde el primer mensaje hasta la entrega. Mercancía impecable y respuesta inmediata.\"",
+                en: "\"Excellent attention from the first message to delivery. Cargo arrived in great shape with immediate replies.\""
+            },
+            {
+                author: "Sofía Herrera",
+                es: "\"Necesitaba un transporte urgente en València y llegaron muy rápido. Todo llegó perfecto y sin demoras.\"",
+                en: "\"I needed urgent transport in València and they arrived quickly. Everything arrived safely with zero delays.\""
+            },
+            {
+                author: "Miguel Ángel Ruiz",
+                es: "\"Muy profesionales con la furgoneta y el trato. Precio claro desde el inicio y cumplimiento total.\"",
+                en: "\"Very professional van handling and customer care. Clear pricing from the start and full reliability.\""
+            },
+            {
+                author: "Elena Castro",
+                es: "\"Envío directo sin rodeos. Me mantuvieron informada en todo momento hasta confirmar la entrega.\"",
+                en: "\"Direct shipping with no fuss. Kept me updated throughout until delivery was confirmed.\""
+            },
+            {
+                author: "Javier Ortega",
+                es: "\"Gran seriedad y puntualidad. Ideal cuando necesitas que el paquete salga y llegue sin esperas.\"",
+                en: "\"Great reliability and punctuality. Ideal when you need your shipment picked up and delivered without waiting.\""
+            },
+            {
+                author: "Patricia Gil",
+                es: "\"Atención amable, rápida y resolutiva. Repetiré sin dudarlo para futuros envíos.\"",
+                en: "\"Friendly, fast, and helpful service. I will definitely use them again for future shipments.\""
+            },
+            {
+                author: "Andrés Romero",
+                es: "\"Cargaron y entregaron con total cuidado. Se nota el compromiso en cada detalle del servicio.\"",
+                en: "\"Loaded and delivered with complete care. You can see the commitment in every detail of the service.\""
+            },
+            {
+                author: "Lucía Domínguez",
+                es: "\"La mejor experiencia de transporte exprés que he tenido. Rápidos, claros y de total confianza.\"",
+                en: "\"Best express transport experience I have had. Fast, transparent, and completely trustworthy.\""
+            }
+        ];
+
+        let currentReviewIndex = 0;
+        let reviewIntervalId = null;
+        let reviewDismissed = false;
 
         const translations = {
             es: {
@@ -636,6 +743,7 @@
                 rev2_text: "\"Trato directo, comunicación clara en español e inglés y entrega en el plazo acordado. Muy recomendable.\"",
                 rev3_text: "\"Excelente atención desde el primer mensaje hasta la entrega. Mercancía impecable y respuesta inmediata.\"",
                 rev_source: "Reseña verificada en Google",
+                toast_verified: "Google 5 ★",
                 footer_desc: "Servicios de transporte y mensajería express de confianza.",
                 footer_contact: "Contacto",
                 footer_hours: "Horarios",
@@ -719,6 +827,7 @@
                 rev2_text: "\"Direct communication in Spanish and English and delivery right on schedule. Highly recommended.\"",
                 rev3_text: "\"Excellent service from the first message to delivery. Cargo arrived in great shape and replies were immediate.\"",
                 rev_source: "Verified Google Review",
+                toast_verified: "Google 5 ★",
                 footer_desc: "Trusted express transport and courier services.",
                 footer_contact: "Contact",
                 footer_hours: "Hours",
@@ -726,6 +835,52 @@
                 footer_rights: "All rights reserved."
             }
         };
+
+        function renderReviewToast(animate = true) {
+            if (reviewDismissed) return;
+            const toast = document.getElementById('googleReviewToast');
+            const item = googleFiveStarReviews[currentReviewIndex];
+
+            document.getElementById('toastQuote').textContent = item[currentLang] || item.es;
+            document.getElementById('toastAuthor').textContent = item.author;
+            document.getElementById('toastCounter').textContent = `Google Review • ${currentReviewIndex + 1}/${googleFiveStarReviews.length}`;
+
+            if (animate) {
+                toast.classList.remove('review-toast-enter');
+                void toast.offsetWidth;
+                toast.classList.add('review-toast-enter');
+            }
+        }
+
+        function nextReview() {
+            currentReviewIndex = (currentReviewIndex + 1) % googleFiveStarReviews.length;
+            renderReviewToast(true);
+        }
+
+        function prevReview() {
+            currentReviewIndex = (currentReviewIndex - 1 + googleFiveStarReviews.length) % googleFiveStarReviews.length;
+            renderReviewToast(true);
+        }
+
+        function dismissReviewToast() {
+            reviewDismissed = true;
+            if (reviewIntervalId) clearInterval(reviewIntervalId);
+            document.getElementById('googleReviewToast').classList.add('hidden');
+        }
+
+        function startReviewRotation() {
+            if (reviewDismissed) return;
+            if (reviewIntervalId) clearInterval(reviewIntervalId);
+            reviewIntervalId = setInterval(nextReview, 5500);
+        }
+
+        function pauseReviewRotation() {
+            if (reviewIntervalId) clearInterval(reviewIntervalId);
+        }
+
+        function resumeReviewRotation() {
+            startReviewRotation();
+        }
 
         function renderExampleState() {
             const badge = document.getElementById('discountBadge');
@@ -761,6 +916,8 @@
                 document.getElementById('btn-es').className = "px-3 py-1.5 rounded-full font-bold transition-all text-slate-300 hover:text-white";
                 document.getElementById('lang-indicator').textContent = 'EN';
             }
+
+            renderReviewToast(false);
 
             if (!hasCalculatedQuote) {
                 renderExampleState();
@@ -879,8 +1036,10 @@
             window.open(`https://wa.me/34691321485?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        // Inicializa o estado ilustrativo (€28.99) ao carregar a página
+        // Inicializa o estado ilustrativo (€28.99) e o balão rotativo de 10 avaliações ao carregar a página
         renderExampleState();
+        renderReviewToast(true);
+        startReviewRotation();
     </script>
 </body>
 </html>
